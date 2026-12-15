@@ -20,7 +20,7 @@ p{font-size:38px;line-height:1.4;margin-top:34px;color:#3F5A4B;max-width:820px}
 </style></head><body><div class=blob></div><div class=blob2></div>
 <div class=wrap><span class=tag>{tag}</span><img class=icon src="data:image/svg+xml;base64,{svg}">
 <h1>{title}</h1><p>{text}</p>
-<div class=foot><span>LeoTime</span><span class=handle>@leotime.fr{logo}</span></div></div></body></html>"""
+<div class=foot><span>LeoTime</span><span class=handle>{logo}@leotime.fr</span></div></div></body></html>"""
 import base64
 LOGO=(dl/'leo-logo.svg').read_text()
 async def main():
