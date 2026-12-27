@@ -22,11 +22,16 @@ p{font-size:38px;line-height:1.4;margin-top:34px;color:#3F5A4B;max-width:820px}
 <h1>{title}</h1><p>{text}</p>
 <div class=foot><span>LeoTime</span><span class=handle>{logo}@leotime.fr</span></div></div></body></html>"""
 import base64
+sys.path.insert(0, str(pathlib.Path(__file__).parent)); import layouts
 LOGO=(dl/'leo-logo.svg').read_text()
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width":1080,"height":1350})
         for i,po in enumerate(posts,1):
+            if po.get("layout","classic")!="classic":
+                html = layouts.LAYOUTS[po["layout"]](po, dl, LOGO)
+                await pg.set_content(html, wait_until="networkidle"); await pg.evaluate("document.fonts.ready")
+                await pg.screenshot(path=str(out/po["file"])); continue
             svg = base64.b64encode((dl/'lion'/f"{po['icon']}.svg").read_bytes()).decode()
             html = TPL.replace("{tag}",po["tag"]).replace("{svg}",svg).replace("{title}",po["title"]).replace("{text}",po["text"]).replace("{logo}",LOGO)
             await pg.set_content(html, wait_until="networkidle"); await pg.evaluate("document.fonts.ready")

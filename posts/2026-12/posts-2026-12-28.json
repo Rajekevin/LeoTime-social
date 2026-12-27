@@ -1,9 +1,14 @@
 [
-{"file":"2026-12-28-code-famille.png","icon":"famille","tag":"Fonctionnalité","title":"Mamie veut suivre ? <em>Un code suffit.</em>","text":"Partagez le carnet avec vos proches grâce au code famille. Chacun voit le même quotidien, en temps réel."},
-{"file":"2026-12-29-bilan-vacances.png","icon":"biberon","tag":"Vie de parents","title":"Vacances de Noël : <em>le bilan.</em>","text":"Grasses matinées : zéro. Couches changées : on a arrêté de compter. Câlins : bien plus que prévu."},
-{"file":"2026-12-30-sans-store.png","icon":"croissance","tag":"Fonctionnalité","title":"Pas besoin de store. <em>Juste leotime.fr.</em>","text":"Ouvrez le site, ajoutez-le à l'écran d'accueil : LeoTime s'utilise comme une appli."},
-{"file":"2026-12-31-minuit.png","icon":"sommeil","tag":"Vie de parents","title":"Minuit ? <em>On verra l'an prochain.</em>","text":"Cette année, le compte à rebours, c'est jusqu'au prochain réveil. Belle fin d'année à tous les parents."},
-{"file":"2027-01-01-voeu-2027.png","icon":"famille","tag":"À vous la parole","title":"Votre vœu de parent <em>pour 2027 ?</em>","text":"Une nuit complète, plus de balades, un café encore chaud… Dites-nous tout en commentaire."},
-{"file":"2027-01-02-sac-a-langer.png","icon":"changes","tag":"Astuce","title":"Le sac à langer, <em>prêt dès la veille.</em>","text":"Couches, lingettes, tenue de rechange : on le remplit le soir, on part l'esprit léger le matin."},
-{"file":"2027-01-03-gratuit.png","icon":"biberon","tag":"Fonctionnalité","title":"Le quotidien de bébé, <em>sans pub.</em>","text":"Repas, sommeil, changes : le suivi du quotidien est gratuit, sans pub ni carte bancaire."}
+{"file":"2026-12-28-code-famille.png","layout":"notif","icon":"famille","tag":"Fonctionnalité","title":"Mamie veut suivre ? <em>Un code suffit.</em>","text":"Partagez le carnet avec vos proches grâce au code famille. Chacun voit le même quotidien, en temps réel.",
+ "items":[{"icon":"famille","who":"Mamie","what":"a rejoint le carnet","time":"Avec le code famille · à l'instant"},{"icon":"biberon","who":"Biberon","what":"noté par Papa","time":"Aujourd'hui · 14h05"},{"icon":"sommeil","who":"Sieste","what":"lancée par la nounou","time":"Aujourd'hui · 14h40"}]},
+{"file":"2026-12-29-bilan-vacances.png","layout":"score","icon":"biberon","tag":"Vie de parents","title":"Vacances de Noël : <em>le bilan.</em>","text":"Et vous, il ressemble à quoi, votre bilan ?",
+ "rows":[["Grasses matinées","0"],["Couches changées","∞"],["Câlins","+ que prévu"]]},
+{"file":"2026-12-30-sans-store.png","layout":"phone","icon":"croissance","tag":"Fonctionnalité","title":"Pas besoin de store. <em>Juste leotime.fr.</em>","text":"Ouvrez le site, ajoutez-le à l'écran d'accueil : LeoTime s'utilise comme une appli."},
+{"file":"2026-12-31-minuit.png","layout":"clock","icon":"sommeil","big":"23:59","tag":"Vie de parents","title":"Minuit ? <em>On verra l'an prochain.</em>","text":"Cette année, le compte à rebours, c'est jusqu'au prochain réveil. Belle fin d'année à tous les parents."},
+{"file":"2027-01-01-voeu-2027.png","layout":"bubbles","icon":"famille","tag":"À vous la parole","title":"Votre vœu de parent <em>pour 2027 ?</em>","text":"Dites-nous tout en commentaire.",
+ "items":["Une nuit complète","Plus de balades au parc","Un café encore chaud","Et vous ?"]},
+{"file":"2027-01-02-sac-a-langer.png","layout":"checklist","icon":"changes","tag":"Astuce","title":"Le sac à langer, <em>prêt dès la veille.</em>","text":"On le remplit le soir, on part l'esprit léger le matin.",
+ "items":["Couches","Lingettes","Tenue de rechange","~Le doudou (on y pense !)"]},
+{"file":"2027-01-03-gratuit.png","layout":"manifesto","icon":"biberon","tag":"Fonctionnalité","title":"Le quotidien de bébé, <em>sans pub.</em>","text":"Moins de stress, plus de câlins.",
+ "no":["Publicité","Carte bancaire"],"yes":["Repas, sommeil, changes","Gratuit"]}
 ]
