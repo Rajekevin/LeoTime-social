@@ -155,3 +155,46 @@ def manifesto(po, dl, logo):
 
 LAYOUTS = {"notif": notif, "score": score, "phone": phone, "clock": clock,
            "bubbles": bubbles, "checklist": checklist, "manifesto": manifesto}
+
+
+def celebrate(po, dl, logo):
+    css = """
+.year{font-family:Fraunces;font-weight:600;font-size:300px;line-height:.95;color:#E0864F;margin-top:60px;letter-spacing:-.03em}
+.conf{position:absolute;z-index:1}
+"""
+    import random
+    rnd = random.Random(2027)
+    cols = ["#E0864F", "#FBE3CF", "#F8F4EA", "#9DBBA6"]
+    conf = ""
+    n = 0
+    while n < 34:
+        x, y = rnd.randint(0, 1060), rnd.randint(0, 560)
+        if not (y < 90 or (x > 790 and y < 560) or (x > 420 and y < 210)):
+            continue
+        n += 1
+        w, h = rnd.choice([(14, 14), (10, 26), (24, 8), (12, 12)])
+        r = "50%" if w == h else "4px"
+        conf += f'<div class=conf style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{r};background:{rnd.choice(cols)};transform:rotate({rnd.randint(0,180)}deg);opacity:{rnd.choice([.9,.7,.5])}"></div>'
+    deco = '<div class=deco style="left:-220px;bottom:-280px;width:700px;height:700px;background:#284A39"></div>' + conf
+    inner = (f'<span class=tag>{po["tag"]}</span><div class=year>{po["big"]}</div>'
+             f'<h1 style="margin-top:40px">{po["title"]}</h1><p class=lead style="margin-top:30px">{po["text"]}</p>')
+    return _page(css, "dark", deco, inner, logo)
+
+
+def name(po, dl, logo):
+    css = """
+body{background:#FBE3CF}
+.hero{display:flex;align-items:center;gap:36px;margin-top:50px}
+.hero b{font-family:Fraunces;font-weight:600;font-size:280px;line-height:.9;color:#1F3B2D;letter-spacing:-.03em}
+.hero .lion{width:230px;height:230px;background:#F8F4EA;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(224,134,79,.25)}
+.hero .lion svg{width:190px;height:190px}
+.chip{align-self:flex-start;margin-top:28px;background:#F8F4EA;color:#E0864F;font-weight:800;font-size:28px;padding:12px 26px;border-radius:30px}
+"""
+    deco = '<div class=deco style="right:-160px;top:-180px;width:560px;height:560px;background:#F8F4EA;opacity:.5"></div>'
+    inner = (f'<span class=tag>{po["tag"]}</span><div class=hero><b>{po["big"]}</b><div class=lion>{logo}</div></div>'
+             f'<span class=chip>{po["chip"]}</span>'
+             f'<h1 style="margin-top:44px">{po["title"]}</h1><p class=lead style="margin-top:28px">{po["text"]}</p>')
+    return _page(css, "", deco, inner, logo)
+
+
+LAYOUTS.update({"celebrate": celebrate, "name": name})
